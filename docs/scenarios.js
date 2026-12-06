@@ -31,6 +31,8 @@ const scenarios = [
   const value = amount ? `${(rows.reduce((sum,row)=>sum+row[3],0)/100).toFixed(2)} 元` : `${rows.length} 笔`;
   return {
     title,
+    name: amount ? "区域销售额" : "区域退款笔数",
+    context: amount ? "按地区与订单状态筛选，核对华北已成交订单的销售总额。" : "统计华东退款订单，核对筛选条件和命中的订单。",
     frames: [
       { id:"question", summary:"收到自然语言问题", input:title, output:"问题交给问数工作流。" },
       { id:"keywords", via:[["question","keywords"]], summary:"拆出地区、状态和统计要求", input:title, output:[region,statusLabel,metric].join(" · ") },
@@ -45,7 +47,9 @@ const scenarios = [
       { id:"result", via:[[repair?"repair":"check","result"]], summary:"完成筛选和汇总", input:params, output:`在 ${orders.length} 条模拟订单中筛出 ${rows.length} 条，得到 ${value}。` },
     ],
     result:{
-      value, description:`共筛中 ${rows.length} 条订单。下表可用于复核汇总结果。`,
+      value, description:`筛选条件为${region}、${statusLabel}。在 ${orders.length} 笔样本订单中命中 ${rows.length} 笔。`,
+      facts: [["统计指标", metric], ["统计区域", region], ["命中订单", `${rows.length} 笔`]],
+      sql, params,
       headers:["订单","地区","状态","金额"], rows:rows.map(([id,r,,cents])=>[id,r,statusLabel,`${(cents/100).toFixed(2)} 元`]),
     },
   };

@@ -4,9 +4,9 @@
 
 **[核心源码](source/README.md) · [运行截图](assets/workflow.png) · [在线演示](https://personalaccount223.github.io/text-to-sql-showcase/) · [项目复盘](#项目复盘)**
 
-演示可以查看并行召回、SQL 预检与修正，以及可核对的订单结果。点击节点或执行记录可查看该步的输入与输出。克隆后也可以直接打开 `docs/index.html`，用模拟数据在浏览器离线运行。
+打开演示即可查看汇总结果、命中订单和案例 SQL，并下载 CSV。切换到「执行过程」可回看并行召回、预检和修正。克隆后也可以直接打开 `docs/index.html`，用模拟数据在浏览器离线运行。
 
-![智数引擎工作流演示运行截图，显示字段、指标与字段取值并行召回](assets/workflow.png)
+![智数引擎查询结果界面，显示华北销售总额和用于核对的订单明细](assets/workflow.png)
 
 ```mermaid
 flowchart LR
