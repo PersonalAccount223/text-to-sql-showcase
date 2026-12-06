@@ -27,7 +27,3 @@ flowchart LR
 自然语言问数容易在字段、指标口径和存储值上出错。系统并行召回这三类信息，先缩小可用表和字段，再把相关上下文交给模型。若 SQL 预检报错，工作流会把错误交给修正节点。 [LangGraph 工作流](source/app/agent/graph.py) · [问数 API](source/app/api/routers/query_router.py)
 
 在 100 道自建题和模拟数仓上，完整链路的执行结果匹配率为 98%，全量 Schema 提示基线为 78%，移除 Elasticsearch 枚举值召回后为 79%。网页使用更小的模拟数据，适合核对节点行为和查询结果。 [评测汇总](evaluation.md)
-
-## 参考来源
-
-项目设计参考尚硅谷《掌柜问数》V1.0。参考实现的再发布许可及逐文件来源尚待核实。
