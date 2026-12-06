@@ -1,0 +1,44 @@
+logging:
+  file:
+    enable: false
+    level: INFO
+    path: logs
+    rotation: 10 MB
+    retention: 7 days
+  console:
+    enable: true
+    level: INFO
+
+db_meta:
+  host: ${oc.env:SHOWCASE_MYSQL_HOST,127.0.0.1}
+  port: ${oc.env:SHOWCASE_MYSQL_PORT,3306}
+  user: ${oc.env:SHOWCASE_META_USER,''}
+  password: ${oc.env:SHOWCASE_META_PASSWORD,''}
+  database: meta
+
+db_dw:
+  host: ${oc.env:SHOWCASE_MYSQL_HOST,127.0.0.1}
+  port: ${oc.env:SHOWCASE_MYSQL_PORT,3306}
+  user: ${oc.env:SHOWCASE_DW_USER,''}
+  password: ${oc.env:SHOWCASE_DW_PASSWORD,''}
+  database: dw
+
+qdrant:
+  host: ${oc.env:SHOWCASE_QDRANT_HOST,127.0.0.1}
+  port: ${oc.env:SHOWCASE_QDRANT_PORT,6333}
+  embedding_size: 1024
+
+embedding:
+  host: ${oc.env:SHOWCASE_EMBEDDING_HOST,127.0.0.1}
+  port: ${oc.env:SHOWCASE_EMBEDDING_PORT,8081}
+  model: BAAI/bge-large-zh-v1.5
+
+es:
+  host: ${oc.env:SHOWCASE_ES_HOST,127.0.0.1}
+  port: ${oc.env:SHOWCASE_ES_PORT,19200}
+  index_name: showcase_data_agent
+
+llm:
+  model_name: ${oc.env:SHOWCASE_LLM_MODEL,''}
+  api_key: ${oc.env:SHOWCASE_LLM_API_KEY,''}
+  base_url: ${oc.env:SHOWCASE_LLM_BASE_URL,''}
