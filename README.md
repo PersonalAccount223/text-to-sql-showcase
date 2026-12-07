@@ -2,7 +2,7 @@
 
 把经营分析问题转换成 SQL。完整项目用 LangGraph 编排字段、指标和枚举值召回，结合 MySQL 元数据筛选 Schema、补齐关联上下文，再生成 SQL 并流式返回进度。
 
-**[核心源码](source/README.md) · [系统截图](assets/system-frontend.png) · [在线演示](https://personalaccount223.github.io/text-to-sql-showcase/) · [项目复盘](#项目复盘)**
+**[核心源码](source/README.md) · [系统截图](assets/system-frontend.png) · [在线演示](https://personalaccount223.github.io/zhishu-text-to-sql/) · [项目复盘](#项目复盘)**
 
 打开演示即可查看汇总结果、命中订单和案例 SQL，并下载 CSV。切换到「执行过程」可回看并行召回、预检和修正。克隆后也可以直接打开 `docs/index.html`，用模拟数据在浏览器离线运行。
 
