@@ -2,11 +2,13 @@
 
 把经营分析问题转换成 SQL。完整项目用 LangGraph 编排字段、指标和枚举值召回，结合 MySQL 元数据筛选 Schema、补齐关联上下文，再生成 SQL 并流式返回进度。
 
-**[核心源码](source/README.md) · [运行截图](assets/workflow.png) · [在线演示](https://personalaccount223.github.io/text-to-sql-showcase/) · [项目复盘](#项目复盘)**
+**[核心源码](source/README.md) · [系统截图](assets/system-frontend.png) · [在线演示](https://personalaccount223.github.io/text-to-sql-showcase/) · [项目复盘](#项目复盘)**
 
 打开演示即可查看汇总结果、命中订单和案例 SQL，并下载 CSV。切换到「执行过程」可回看并行召回、预检和修正。克隆后也可以直接打开 `docs/index.html`，用模拟数据在浏览器离线运行。
 
-![智数引擎查询结果界面，显示华北销售总额和用于核对的订单明细](assets/workflow.png)
+![智数引擎原 Vue 前端，显示问数对话、步骤进度和查询结果表格](assets/system-frontend.png)
+
+上图为原项目的 Vue 前端，使用模拟 SSE 响应截取。[在线演示界面截图](assets/workflow.png)
 
 ```mermaid
 flowchart LR
